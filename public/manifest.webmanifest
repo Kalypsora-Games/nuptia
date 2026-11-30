@@ -1,0 +1,20 @@
+{
+  "name": "Nuptia — Votre mariage, sereinement",
+  "short_name": "Nuptia",
+  "description": "L’organisateur de mariage pensé pour vous.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "icons": [
+    {
+      "src": "/nuptia-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
