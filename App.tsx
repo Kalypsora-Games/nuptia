@@ -22,6 +22,7 @@ import type { ExpenseCategory, Wedding } from './src/types';
 
 type Tab = 'home' | 'budget' | 'sugg' | 'guests' | 'tasks';
 const STORAGE_KEY = 'nuptia-wedding-v1';
+const VENDOR_CATALOG_VERSION = 2;
 
 const navigation: { id: Tab; label: string; icon: typeof Heart }[] = [
   { id: 'home', label: 'Accueil', icon: Heart },
@@ -74,7 +75,13 @@ function App() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
-        if (isWedding(parsed)) setWedding(parsed);
+        if (isWedding(parsed)) {
+          setWedding({
+            ...parsed,
+            catalogVersion: VENDOR_CATALOG_VERSION,
+            selectedVendors: parsed.catalogVersion === VENDOR_CATALOG_VERSION ? parsed.selectedVendors : {},
+          });
+        }
         else setStorageMessage('Les données enregistrées ne sont pas reconnues. Vous pouvez créer un nouveau mariage.');
       }
     } catch {
@@ -210,6 +217,7 @@ function Onboarding({ onCreate }: { onCreate: (wedding: Wedding) => void }) {
       return;
     }
     onCreate({
+      catalogVersion: VENDOR_CATALOG_VERSION,
       partnerOne: partnerOne.trim(),
       partnerTwo: partnerTwo.trim(),
       date,
@@ -271,7 +279,9 @@ function HomeScreen({ wedding }: { wedding: Wedding }) {
     const expenses = wedding.expenses.filter((item) => item.category === category.id).reduce((sum, item) => sum + item.amount, 0);
     const index = wedding.selectedVendors[category.id];
     const vendor = index === undefined ? undefined : vendors[index];
-    const estimate = vendor ? vendorCost(vendor.price, vendor.priceType, wedding.guestTarget) : 0;
+    const estimate = vendor?.price !== null && vendor
+      ? vendorCost(vendor.price, vendor.priceType, wedding.guestTarget) ?? 0
+      : 0;
     return total + Math.max(expenses, estimate);
   }, 0), [wedding]);
   const confirmed = wedding.guests.filter((guest) => guest.status === 'confirmed').length;
@@ -353,7 +363,10 @@ function BudgetScreen({
     const expenses = wedding.expenses.filter((item) => item.category === id).reduce((sum, item) => sum + item.amount, 0);
     const index = wedding.selectedVendors[id];
     const vendor = index === undefined ? undefined : vendors[index];
-    return Math.max(expenses, vendor ? vendorCost(vendor.price, vendor.priceType, wedding.guestTarget) : 0);
+    const estimate = vendor?.price !== null && vendor
+      ? vendorCost(vendor.price, vendor.priceType, wedding.guestTarget) ?? 0
+      : 0;
+    return Math.max(expenses, estimate);
   };
   const addExpense = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -432,7 +445,7 @@ function SuggestionsScreen({
   const options = vendors.map((vendor, index) => ({ vendor, index })).filter(({ vendor }) => vendor.category === filteredCategory);
   return (
     <div className="screen">
-      <ScreenHeader eyebrow="FAITES LE PLEIN D’INSPIRATION" title="De belles idées" subtitle={`Des prestataires d’exemple pour vos ${wedding.guestTarget} invités. Pensez à vérifier leurs informations avant réservation.`} />
+      <ScreenHeader eyebrow="FAITES LE PLEIN D’INSPIRATION" title="De belles idées" subtitle="Prestataires et tarifs affichés avec leur source publique. Les tarifs non publiés sont sur devis : vérifiez disponibilité et conditions auprès de chaque professionnel." />
       <div className="category-tabs" role="tablist" aria-label="Catégories de prestataires">
         {availableCategories.map((id) => {
           const selected = id === filteredCategory;
@@ -443,15 +456,16 @@ function SuggestionsScreen({
       <div className="vendor-list">
         {options.map(({ vendor, index }) => {
           const price = vendorCost(vendor.price, vendor.priceType, wedding.guestTarget);
-          const withinBudget = price <= allocation;
+          const withinBudget = price !== null && price <= allocation;
+          const overBudget = price !== null && price > allocation;
           const selected = wedding.selectedVendors[filteredCategory] === index;
           const message = `Bonjour, je prépare un mariage le ${dateLabel(wedding.date)} pour ${wedding.guestTarget} invités. Pouvez-vous m’envoyer un devis : ${vendor.name} ?`;
           return (
-            <article className={`panel vendor-card ${!withinBudget ? 'vendor-over' : ''}`} key={vendor.name}>
-              <div className="vendor-card-top"><div><span className="vendor-city">{vendor.city}</span><h2>{vendor.name}</h2></div><span className={`budget-badge ${withinBudget ? 'within' : 'over'}`}>{withinBudget ? 'Dans le budget' : `+${formatMoney(price - allocation)}`}</span></div>
+            <article className={`panel vendor-card ${overBudget ? 'vendor-over' : ''}`} key={vendor.name}>
+              <div className="vendor-card-top"><div><span className="vendor-city">{vendor.city}</span><h2>{vendor.name}</h2></div><span className={`budget-badge ${price === null ? 'quote-only' : withinBudget ? 'within' : 'over'}`}>{price === null ? vendor.priceLabel ? 'Tarif de départ' : 'Tarif sur devis' : withinBudget ? 'Dans le budget' : `+${formatMoney(price - allocation)}`}</span></div>
               <p className="vendor-description">{vendor.description}</p>
               <div className="vendor-card-bottom">
-                <div><strong className="vendor-price">{formatMoney(price)}</strong>{vendor.priceType === 'perGuest' ? <span className="vendor-calculation">{formatMoney(vendor.price)} × {wedding.guestTarget}</span> : null}</div>
+                <div><strong className="vendor-price">{vendor.priceLabel ?? (price === null ? 'Sur devis' : formatMoney(price))}</strong>{price !== null && vendor.price !== null && vendor.priceType === 'perGuest' ? <span className="vendor-calculation">{formatMoney(vendor.price)} × {wedding.guestTarget}</span> : null}</div>
                 <div className="vendor-actions">
                   <a className="outline-button quote-button" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" aria-label={`Demander un devis WhatsApp à ${vendor.name}`}><MessageCircle size={16} /> Devis</a>
                   <button type="button" className={selected ? 'outline-button choose-button chosen' : 'primary-button choose-button'} onClick={() => updateWedding((current) => {
@@ -462,6 +476,7 @@ function SuggestionsScreen({
                   })}>{selected ? <><Check size={15} /> Retirer</> : 'Choisir'}</button>
                 </div>
               </div>
+              <a className="vendor-source" href={vendor.sourceUrl} target="_blank" rel="noreferrer">Voir la fiche publique <ArrowRight size={13} /></a>
             </article>
           );
         })}

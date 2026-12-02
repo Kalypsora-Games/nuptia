@@ -21,25 +21,27 @@ export type Vendor = {
   name: string;
   city: string;
   priceType: 'fixed' | 'perGuest';
-  price: number;
+  price: number | null;
+  priceLabel?: string;
   description: string;
+  sourceUrl: string;
 };
 
 export const vendors: Vendor[] = [
-  { category: 'salle', name: 'Domaine des Palmiers', city: 'Abomey-Calavi', priceType: 'fixed', price: 600000, description: 'Jardin, 300 personnes' },
-  { category: 'salle', name: 'Salle Atlantique', city: 'Cotonou', priceType: 'fixed', price: 950000, description: 'Climatisée, parking' },
-  { category: 'salle', name: 'Villa Terrasse', city: 'Cotonou', priceType: 'fixed', price: 400000, description: 'Terrasse, 150 personnes' },
-  { category: 'traiteur', name: "Saveurs d’Afrique", city: 'Cotonou', priceType: 'perGuest', price: 6500, description: 'Buffet 3 plats' },
-  { category: 'traiteur', name: 'Délices Royaux', city: 'Cotonou', priceType: 'perGuest', price: 9500, description: 'Service à table' },
-  { category: 'traiteur', name: 'Cuisine de Maman', city: 'Porto-Novo', priceType: 'perGuest', price: 4500, description: 'Cuisine locale' },
-  { category: 'mobilier', name: "Loc'Événement", city: 'Cotonou', priceType: 'perGuest', price: 450, description: 'Chaise avec housse' },
-  { category: 'mobilier', name: 'Chic Chairs', city: 'Cotonou', priceType: 'perGuest', price: 700, description: 'Chaise Chiavari et table' },
-  { category: 'sono', name: 'Sono Prestige', city: 'Cotonou', priceType: 'fixed', price: 150000, description: 'Sono et DJ, 8 h' },
-  { category: 'sono', name: 'Orchestre Afro Live', city: 'Cotonou', priceType: 'fixed', price: 400000, description: '5 musiciens' },
-  { category: 'deco', name: 'Fleurs et Fêtes', city: 'Cotonou', priceType: 'fixed', price: 250000, description: 'Arche et centres de table' },
-  { category: 'deco', name: 'Atelier Ivoire', city: 'Cotonou', priceType: 'fixed', price: 550000, description: 'Décoration complète' },
-  { category: 'photo', name: 'Studio Lumière', city: 'Cotonou', priceType: 'fixed', price: 200000, description: 'Photo, 1 jour' },
-  { category: 'photo', name: 'Noces Cinéma', city: 'Cotonou', priceType: 'fixed', price: 450000, description: 'Photo et film' },
+  { category: 'salle', name: 'Benin Royal Hotel — Tente complète', city: 'Cotonou', priceType: 'fixed', price: 1500000, description: 'Tente royale, jusqu’à 500 personnes · 1 500 000 FCFA HT/jour', sourceUrl: 'https://www.beninroyalhotel.com/en/event-venues' },
+  { category: 'salle', name: 'Benin Royal Hotel — Tente 1', city: 'Cotonou', priceType: 'fixed', price: 800000, description: 'Configuration de tente pour réception · 800 000 FCFA HT/jour', sourceUrl: 'https://www.beninroyalhotel.com/en/event-venues' },
+  { category: 'salle', name: 'Benin Royal Hotel — Tente 2', city: 'Cotonou', priceType: 'fixed', price: 700000, description: 'Configuration de tente pour réception · 700 000 FCFA HT/jour', sourceUrl: 'https://www.beninroyalhotel.com/en/event-venues' },
+  { category: 'salle', name: 'Benin Royal Hotel — Salle Toffa', city: 'Cotonou', priceType: 'fixed', price: 650000, description: 'Salle Toffa, jusqu’à 300 personnes en configuration théâtre · 650 000 FCFA HT/jour', sourceUrl: 'https://www.beninroyalhotel.com/en/event-venues' },
+  { category: 'traiteur', name: 'Benin Royal Hotel — Restauration événementielle', city: 'Cotonou', priceType: 'fixed', price: null, description: 'Formules de restauration pour événements, sur devis.', sourceUrl: 'https://www.beninroyalhotel.com/en/event-venues' },
+  { category: 'traiteur', name: 'Miss R Events — Traiteur & buffet', city: 'Cotonou', priceType: 'fixed', price: null, description: 'Cuisine locale ou internationale, buffet ou repas assis · devis personnalisé.', sourceUrl: 'https://www.missrevents.com/' },
+  { category: 'traiteur', name: 'Main Divine Décor — Service traiteur', city: 'Cotonou', priceType: 'fixed', price: null, description: 'Service traiteur pour mariages et événements · tarif à confirmer.', sourceUrl: 'https://www.facebook.com/maindivinedecor' },
+  { category: 'mobilier', name: 'Pel-Location', city: 'Cotonou', priceType: 'fixed', price: null, description: 'Location de bâches, chaises, tables et matériel pour événements · sur devis.', sourceUrl: 'https://www.facebook.com/locationpel' },
+  { category: 'sono', name: 'Miss R Events — Animation & DJ', city: 'Cotonou', priceType: 'fixed', price: null, description: 'Animation, DJ et artistes locaux · devis personnalisé.', sourceUrl: 'https://www.missrevents.com/' },
+  { category: 'deco', name: 'KAEvents — Organisation & décoration', city: 'Cotonou', priceType: 'fixed', price: null, description: 'Planification, conceptualisation et décoration de mariages et événements · sur devis.', sourceUrl: 'https://kaevents.net/a-propos' },
+  { category: 'deco', name: 'Ola Event Company', city: 'Cotonou', priceType: 'fixed', price: null, description: 'Décoration de mariage, fleurs naturelles et aménagement des espaces · sur devis.', sourceUrl: 'https://mariage.bj/prestataire/ola-event-company/' },
+  { category: 'deco', name: 'Miss R Events — Décoration florale', city: 'Cotonou', priceType: 'fixed', price: null, description: 'Compositions florales et décoration sur mesure · devis personnalisé.', sourceUrl: 'https://www.missrevents.com/' },
+  { category: 'deco', name: 'Main Divine Décor', city: 'Cotonou', priceType: 'fixed', price: null, description: 'Décoration et organisation festive pour mariages et événements · tarif à confirmer.', sourceUrl: 'https://www.facebook.com/maindivinedecor' },
+  { category: 'photo', name: 'MESA STUDIO', city: 'Cotonou', priceType: 'fixed', price: null, priceLabel: 'À partir de 200 000 FCFA', description: 'Photographie et vidéo de mariage · tarif de départ publié sur la fiche.', sourceUrl: 'https://mariage.bj/prestataire/mesa-studio/' },
 ];
 
 export const tasks = [
@@ -62,7 +64,8 @@ export function formatMoney(amount: number): string {
   return `${Math.round(amount).toLocaleString('fr-FR')} FCFA`;
 }
 
-export function vendorCost(price: number, priceType: Vendor['priceType'], guests: number): number {
+export function vendorCost(price: number | null, priceType: Vendor['priceType'], guests: number): number | null {
+  if (price === null) return null;
   return priceType === 'fixed' ? price : price * guests;
 }
 

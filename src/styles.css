@@ -306,10 +306,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .budget-badge { max-width: 45%; flex: 0 0 auto; padding: 5px 9px; border: 1px solid; border-radius: 20px; font-size: 11px; font-weight: 600; text-align: center; }
 .budget-badge.within { border-color: var(--sage); background: var(--sage); color: var(--white); }
 .budget-badge.over { border-color: var(--danger); color: var(--danger); }
+.budget-badge.quote-only { border-color: var(--line); color: var(--muted); }
 .vendor-description { margin: 9px 0 14px; color: var(--muted); font-size: 13px; }
 .vendor-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .vendor-price { display: block; color: var(--text); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 700; }
 .vendor-calculation { display: block; color: var(--muted); font-size: 11px; }
+.vendor-source { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; color: var(--gold); font-size: 12px; text-decoration: none; }
+.vendor-source:hover { text-decoration: underline; }
 .vendor-actions { display: flex; align-items: center; gap: 8px; }
 .quote-button, .choose-button { min-height: 40px; padding: 8px 13px; font-size: 12px; }
 .quote-button svg { color: var(--sage); }

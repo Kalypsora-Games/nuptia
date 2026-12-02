@@ -24,6 +24,7 @@ export type Guest = {
 };
 
 export type Wedding = {
+  catalogVersion: number;
   partnerOne: string;
   partnerTwo: string;
   date: string;
