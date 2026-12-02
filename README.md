@@ -64,7 +64,7 @@ Les fiches affichées renvoient à leur source publique. Le catalogue à Cotonou
 
 - Lieux et restauration événementielle du [Benin Royal Hotel](https://www.beninroyalhotel.com/en/event-venues) ; les tarifs publiés sont HT/par jour.
 - Photographie de mariage de [MESA STUDIO](https://mariage.bj/prestataire/mesa-studio/) ; la fiche publique indique un tarif à partir de 200 000 FCFA.
-- Organisation et décoration par [KAEvents](https://kaevents.net/a-propos/), [Ola Event Company](https://mariage.bj/prestataire/ola-event-company/) et [Miss R Events](https://www.missrevents.com/).
+- Organisation et décoration par [KAEvents](https://kaevents.net/a-propos/) et [Miss R Events](https://www.missrevents.com/) ; décoration de mariage par [Ola Event Company](https://mariage.bj/prestataire/ola-event-company/).
 - Restauration, animation et DJ par [Miss R Events](https://www.missrevents.com/) ; service traiteur de [Main Divine Décor](https://www.facebook.com/maindivinedecor).
 - Location de bâches, chaises et tables par [Pel-Location](https://www.facebook.com/locationpel).
 
